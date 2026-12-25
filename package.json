@@ -1,7 +1,7 @@
 {
   "name": "nmcloud-mcp",
-  "version": "1.0.0",
-  "description": "NMCloud MCP server — read-only Content API, pricing, account and VPN tools for AI agents",
+  "version": "1.0.1",
+  "description": "NMCloud MCP server — read-only Content API, pricing, trial status, account and VPN tools for AI agents",
   "type": "module",
   "bin": {
     "nmcloud-mcp": "src/index.js"

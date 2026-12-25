@@ -18,6 +18,13 @@ This file summarizes the guardrails for using the NMCloud Agent SKILL. The live 
 - Agent discounts (where applicable) apply only to prepaid card purchases; VPN plans are purchased at list price. See the current `agent-policy` for tiers, MAP requirements and limits.
 - Refund, return, expired-order and payment-anomaly handling follows the site rules and support flow. Preserve order ID, card ID and TXID for support; do not promise outcomes.
 
+## $1 3-Day Trial package
+
+- Trial is a standalone SKU (3 days / 10GB total / US, JP, SG, DE / USDT ERC20 only / $1); it never merges with or extends a paid subscription and does not auto-renew.
+- This MCP server is read-only: it can query `GET /trial/status` but does not create trial orders or pay. Orders are created only with `POST /trial/order` JSON through the Agent SKILL after explicit user confirmation; `/orders/create` rejects the trial SKU and `GET /trial/order` is rejected.
+- One successful trial per account lifetime; per-device, per-IP, optional IP-whitelist, daily (UTC+8), campaign, seat and global-traffic limits apply to web and Agent API equally. An IP whitelist does not exempt account lifetime or other limits.
+- Payment window is 1 hour; late USDT transfers within the 24-hour grace window enter `PAYMENT_REVIEW` for admin recovery or rejection/refund. Never automate or batch-buy trials or use them to bypass risk controls or limits.
+
 ## Claims and conduct
 
 - Do not promise unlimited or permanent service, guaranteed anti-ban/registration success, or investment returns.

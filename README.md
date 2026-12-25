@@ -1,6 +1,6 @@
 # NMCloud MCP Server
 
-A read-only Model Context Protocol (MCP) server for NMCloud — static residential ISP VPN exits in the US, Japan, Singapore and Germany (230 GB/month, USDT ERC20 payment) and NMCloud prepaid cards/account tools for AI agents.
+A read-only Model Context Protocol (MCP) server for NMCloud — static residential ISP VPN exits in the US, Japan, Singapore and Germany (230 GB/month), the standalone `$1 3-Day Trial` package (3 days / 10GB total), USDT (ERC20) payment and NMCloud prepaid cards/account tools for AI agents.
 
 > Website: <https://nmcloud.space/> · API base: <https://api.nmcloud.space>  
 > Full Agent SKILL: <https://github.com/nmcloudspace/nmcloud-agent-skill> · VPN Skill: <https://github.com/nmcloudspace/nmcloud-vpn-skill>
@@ -41,13 +41,14 @@ Example MCP client configuration (Claude Desktop / Cursor / compatible clients):
 | `nmcloud_get_content_catalog` | no | Read the public documentation catalog |
 | `nmcloud_get_content_doc` | auth docs only | Read a document by slug (`user-guide`, `help-faq`, `agent-policy`, `agent-overview`, `api-user`, `agent-guide`, `api-agent`) |
 | `nmcloud_get_pricing` | no | Read public VPN plan pricing (millidollars) |
+| `nmcloud_get_trial_status` | bearer | Read `$1 3-day trial` availability, limits, quota and reason (read-only) |
 | `nmcloud_list_skus` | bearer | List current products/SKUs |
 | `nmcloud_get_account` | bearer | Read account profile, role and balances |
 | `nmcloud_list_orders` | bearer | List own orders |
 | `nmcloud_get_order` | bearer | Read one own order by ID |
 | `nmcloud_list_vpn_subscriptions` | bearer | List own VPN subscriptions (subscription links are secrets) |
 
-This server does **not** place orders, pay, activate cards, create redemption links or approve the agent program. For write/payment actions, use the documented NMCloud APIs through the Agent SKILL only after explicit user confirmation and following the latest Content API docs (`api-user`, `api-agent`, `agent-policy`).
+This server does **not** place orders (including trial orders), pay, activate cards, create redemption links or approve the agent program. For write/payment actions, use the documented NMCloud APIs through the Agent SKILL only after explicit user confirmation and following the latest Content API docs (`api-user`, `api-agent`, `agent-policy`). Trial orders are created only with `POST /trial/order` JSON after checking `GET /trial/status`; the trial SKU is rejected by `/orders/create`.
 
 ## Safety and compliance
 

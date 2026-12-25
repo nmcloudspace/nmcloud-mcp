@@ -121,6 +121,17 @@ server.registerTool(
 );
 
 server.registerTool(
+  "nmcloud_get_trial_status",
+  {
+    title: "Get NMCloud trial package status",
+    description:
+      "Read the authenticated NMCloud account's $1 3-day trial package availability, limits, quota and ineligibility reason using NMCLOUD_AGENT_TOKEN. The trial SKU is standalone (3 days / 10GB total / US, JP, SG, DE / USDT ERC20 only). Read-only; does not create orders or pay.",
+    inputSchema: {},
+  },
+  tool(async () => apiRequest("/trial/status", { data: {}, auth: true }))
+);
+
+server.registerTool(
   "nmcloud_list_skus",
   {
     title: "List NMCloud products",
